@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "473062062798",
+    "project_id": "krish-chan",
+    "storage_bucket": "krish-chan.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:473062062798:android:ca5c9b1ce1ae110c53ee9f",
+        "android_client_info": {
+          "package_name": "com.example.krish_chan"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "473062062798-m3f9s04ivbujh7klco3d4jtpssver7gg.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.krish_chan",
+            "certificate_hash": "44da43b04baa52e41d652fb3301be0938f694695"
+          }
+        },
+        {
+          "client_id": "473062062798-l5gb65cqnhormtu5p2jj6objm87s5du8.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBIAgq_to3MO3rXg4LHNTwrQpisOV9MJ3Q"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "473062062798-l5gb65cqnhormtu5p2jj6objm87s5du8.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

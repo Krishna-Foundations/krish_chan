@@ -1,6 +1,6 @@
-# MovieHub Backend
+# krish_chan Backend
 
-Backend API for MovieHub Flutter Application built with Node.js, Express.js, and MongoDB.
+Backend API for krish_chan Flutter Application built with Node.js, Express.js, and MongoDB.
 
 ## Folder Structure
 
@@ -49,7 +49,7 @@ krish_chan_backend/
 Create a `.env` file in the root with:
 
 ```
-MONGODB_URI=mongodb+srv://root:root@123@movie-sync-cluster.suhan1z.mongodb.net/moviehub
+MONGODB_URI=mongodb+srv://root:root%40123@krish-chan.sxpmstw.mongodb.net/krish-chan?retryWrites=true&w=majority
 JWT_SECRET=your_jwt_secret_key
 JWT_EXPIRE=7d
 PORT=3000
