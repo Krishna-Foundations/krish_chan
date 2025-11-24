@@ -18,7 +18,7 @@ class HomePage extends StatelessWidget {
     if (await canLaunchUrl(appUri)) {
       await launchUrl(appUri, mode: LaunchMode.externalApplication);
     } else {
-      // Fallback ? web
+      // Fallback → web
       await launchUrl(webUri, mode: LaunchMode.externalApplication);
     }
 
@@ -243,7 +243,7 @@ class HomePage extends StatelessWidget {
         elevation: 0,
         backgroundColor: const Color(0xFFF7F9FC),
         title: const Text(
-          "Welcome",
+          "Welcome ",
           style: TextStyle(
             fontSize: 22,
             fontWeight: FontWeight.w700,
@@ -286,7 +286,7 @@ class HomePage extends StatelessWidget {
               subtitle: "Enter a room code to join",
               icon: Icons.meeting_room_outlined,
               color: Colors.green,
-              onTap: () => Navigator.pushNamed(context, "/join-room"),
+              onTap: () => Navigator.pushNamed(context, "/peer-enter"),
             ),
 
             const SizedBox(height: 30),
@@ -374,9 +374,9 @@ class HomePage extends StatelessWidget {
             Expanded(
               child: ListView(
                 children: [
-                  _recentCard("Room #7281", "Yesterday � 2 peers"),
-                  _recentCard("Movie Night", "2 days ago � 3 peers"),
-                  _recentCard("Avengers Watch", "Last Week � 5 peers"),
+                  _recentCard("Room #7281", "Yesterday • 2 peers"),
+                  _recentCard("Movie Night", "2 days ago • 3 peers"),
+                  _recentCard("Avengers Watch", "Last Week • 5 peers"),
                 ],
               ),
             ),

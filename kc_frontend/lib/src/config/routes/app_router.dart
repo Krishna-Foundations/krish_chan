@@ -1,54 +1,114 @@
 import 'package:flutter/material.dart';
-
 import '../../features/auth/presentation/splash_page.dart';
 import '../../features/auth/presentation/login_page.dart';
 import '../../features/auth/presentation/signup_page.dart';
 import '../../features/auth/presentation/forgot_password_page.dart';
 import '../../features/auth/presentation/reset_password_page.dart';
-import '../../features/home/presentation/home_page.dart';
-import '../../features/room/presentation/create_room_page.dart';
-import '../../features/room/presentation/join_room_page.dart';
-import '../../features/room/presentation/room_code_page.dart';
-import '../../features/room/presentation/video_match_page.dart';
-import '../../features/room/presentation/watch_room_page.dart';
-import '../../features/room/presentation/peer_info_page.dart';
-import '../../features/room/presentation/disconnect_page.dart';
-
-import '../../features/profile/presentation/profile_page.dart';
-import '../../features/profile/presentation/edit_profile_page.dart';
-
-import '../../features/chat/presentation/chat_page.dart';
-import '../../features/reactions/presentation/reaction_page.dart';
-import '../../features/settings/presentation/settings_page.dart';
+import '../../features/home/home_page.dart';
+import '../../features/room/presentation/host/create_room_page.dart';
+import '../../features/room/presentation/host/host_wait_page.dart';
+import '../../features/room/presentation/peer/peer_enter_page.dart';
+import '../../features/room/presentation/peer/peer_match_page.dart';
+import '../../features/room/presentation/watch/watch_room_page.dart';
+import '../../features/room/chat/chat_page.dart';
 
 class AppRouter {
   static Route<dynamic> generateRoute(RouteSettings settings) {
+    final args = settings.arguments;
+
     switch (settings.name) {
-      case "/splash": return _page(const SplashPage());
-      case "/login": return _page(const LoginPage());
-      case "/signup": return _page(const SignupPage());
-      case "/forgot": return _page(const ForgotPasswordPage());
-      case "/reset": return _page(const ResetPasswordPage());
-      case "/home": return _page(const HomePage());
-      case "/create-room": return _page(const CreateRoomPage());
-      case "/join-room": return _page(const JoinRoomPage());
-      case "/room-code": return _page(const RoomCodePage());
-      case "/video-match": return _page(const VideoMatchPage());
-      case "/watch-room": return _page(const WatchRoomPage());
-      case "/peer-info": return _page(const PeerInfoPage());
-      case "/disconnect": return _page(const DisconnectPage());
+      case "/splash":
+        return _page(const SplashPage());
 
-      case "/profile": return _page(const ProfilePage());
-      case "/edit-profile": return _page(const EditProfilePage());
+      case "/login":
+        return _page(const LoginPage());
 
-      case "/chat": return _page(const ChatPage());
-      case "/reactions": return _page(const ReactionPage());
-      case "/settings": return _page(const SettingsPage());
+      case "/signup":
+        return _page(const SignupPage());
 
-      default: return _page(const Scaffold(body: Center(child: Text("Page Not Found"))));
+      case "/forgot":
+        return _page(const ForgotPasswordPage());
+
+      case "/reset":
+        return _page(const ResetPasswordPage());
+
+      case "/home":
+        return _page(const HomePage());
+
+      case "/create-room":
+        return _page(const CreateRoomPage());
+
+      case "/host-wait":
+        if (args is! Map) return _errorPage();
+        return MaterialPageRoute(
+          builder: (_) => const HostWaitPage(),
+          settings: RouteSettings(arguments: args),
+        );
+
+      case "/peer-enter":
+        return _page(const PeerEnterPage());
+
+      case "/peer-match":
+        final map = args as Map;
+        return _page(
+          PeerVideoMatchPage(
+            roomCode: map["roomCode"],
+            name: map["name"],
+            peerId: map["peerId"],
+            // channel: map["channel"],
+          ),
+        );
+
+      case "/host-watch":
+        if (args is! Map) return _errorPage();
+
+        return _page(
+          WatchRoomPage(
+            roomCode: args["roomCode"] ?? "",
+            isHost: true,
+            fileName: args["fileName"] ?? "",
+            filePath: args["filePath"] ?? "",
+            durationMs: args["durationMs"] ?? 0,
+          ),
+        );
+
+      case "/peer-watch":
+        if (args is! Map) return _errorPage();
+
+        return _page(
+          WatchRoomPage(
+            roomCode: args["roomCode"] ?? "",
+            isHost: false,
+            fileName: args["fileName"] ?? "",
+            filePath: args["filePath"] ?? "",
+            durationMs: args["durationMs"] ?? 0,
+          ),
+        );
+
+      case "/chat":
+        if (args is! Map) return _errorPage();
+        final map = args as Map;
+        return _page(
+          ChatPage(roomCode: map["roomCode"], sender: map["sender"]),
+        );
+      default:
+        return _errorPage();
     }
   }
 
   static MaterialPageRoute _page(Widget child) =>
       MaterialPageRoute(builder: (_) => child);
+
+  static MaterialPageRoute _errorPage() => MaterialPageRoute(
+    builder: (_) {
+      return const Scaffold(
+        body: Center(
+          child: Text(
+            "Invalid arguments or Page Not Found",
+            style: TextStyle(fontSize: 16),
+          ),
+        ),
+      );
+    },
+  );
 }

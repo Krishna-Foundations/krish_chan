@@ -1,9 +1,11 @@
 import 'dart:convert';
 import 'package:http/http.dart' as http;
+import '../../config/api_config.dart';
 
 class ApiService {
 
-  static const String baseUrl = 'http://172.21.246.75:3000/api';
+static const String baseUrl = ApiConfig.apiBase;
+
 
   static Future<Map<String, dynamic>> register({
     required String firstName,
