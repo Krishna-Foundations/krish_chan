@@ -10,7 +10,7 @@ class SignalingService {
   WebSocketChannel? _channel;
   final _listeners = <Function(Map<String, dynamic>)>[];
 
-  static const String baseUrl = ApiConfig.wsBase;
+  static String baseUrl = ApiConfig.wsBase;
 
   bool get isConnected => _channel != null;
 

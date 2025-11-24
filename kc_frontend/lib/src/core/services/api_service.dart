@@ -4,7 +4,7 @@ import '../../config/api_config.dart';
 
 class ApiService {
 
-static const String baseUrl = ApiConfig.apiBase;
+static String baseUrl = ApiConfig.apiBase;
 
 
   static Future<Map<String, dynamic>> register({
