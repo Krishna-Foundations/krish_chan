@@ -12,16 +12,11 @@ connectDB();
 // Middleware
 app.use(
   cors({
-    origin: [
-      "http://localhost:3000",
-      "http://localhost:3001",
-      "http://192.168.1.105:3000",
-      "http://10.0.2.2:3000",
-      process.env.FRONTEND_URL || "*",
-    ],
+    origin: "*",
     credentials: true,
   })
 );
+
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
